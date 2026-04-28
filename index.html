@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Game Cute</title>
+<style>
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#ffeef8,#ffd4e8);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+overflow:hidden;
+position:relative;
+}
+
+button{
+padding:15px 25px;
+margin:10px;
+border-radius:30px;
+border:none;
+cursor:pointer;
+transition:0.3s;
+font-weight:bold;
+}
+
+#ah{
+background:#ff69b4;
+color:white;
+transform:scale(1);
+}
+
+#la{
+background:white;
+border:2px solid #ff69b4;
+color:#ff69b4;
+}
+
+.msg{
+margin-top:20px;
+font-size:22px;
+color:#ff1493;
+text-align:center;
+}
+
+/* floating teddy */
+.teddy{
+position:absolute;
+font-size:30px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) rotate(0deg);}
+100%{transform:translateY(-120px) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<h2>WASH KATBGHINI? 🧸💖</h2>
+
+<button id="ah">AH 💖</button>
+<button id="la">LA 😏</button>
+
+<div class="msg" id="msg"></div>
+
+<script>
+
+let step = 0;
+let ahSize = 1;
+
+const ah = document.getElementById("ah");
+const la = document.getElementById("la");
+const msg = document.getElementById("msg");
+
+// LA makes AH bigger
+la.onclick = () => {
+ahSize += 0.2;
+ah.style.transform = "scale(" + ahSize + ")";
+spawnTeddy();
+};
+
+// AH story
+ah.onclick = () => {
+step++;
+
+if(step === 1){
+msg.innerText = "wach bsee7? 🥺";
+}
+else if(step === 2){
+msg.innerText = "Mt2ekd hobii? 💞";
+}
+else{
+msg.innerText = "Kent 3arfak katbghini muaahhh 💋💗💞";
+spawnManyTeddies();
+}
+};
+
+// teddy function
+function spawnTeddy(){
+let t = document.createElement("div");
+t.className="teddy";
+t.innerText="🧸";
+t.style.left=Math.random()*100+"vw";
+t.style.top="100vh";
+t.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(t);
+setTimeout(()=>t.remove(),6000);
+}
+
+function spawnManyTeddies(){
+for(let i=0;i<12;i++){
+setTimeout(spawnTeddy,i*150);
+}
+}
+
+setInterval(spawnTeddy,2000);
+
+</script>
+
+</body>
+</html>
